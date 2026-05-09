@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Offside Society — Book a Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f14;--s1:#13161f;--s2:#1a1e2a;--s3:#222636;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.14);
+  --tx:#eef0f7;--muted:#6b7391;
+  --accent:#4f6ef7;--acl:#3a56e0;
+  --green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --r:12px;--rsm:8px;
+  --font:'Barlow',sans-serif;--font-head:'Barlow Condensed',sans-serif;
+}
+body{background:var(--bg);font-family:var(--font);color:var(--tx);font-size:14px;min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--s1);border-bottom:0.5px solid var(--bd);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-mark i{font-size:17px;color:#fff}
+.brand-name{font-family:var(--font-head);font-size:18px;font-weight:700;letter-spacing:0.5px}
+.brand-name span{color:var(--accent)}
+.nav{display:flex;gap:2px}
+.ntab{padding:6px 14px;border-radius:6px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:none;font-family:var(--font)}
+.ntab.on{background:var(--s2);color:var(--tx)}
+.ntab:hover:not(.on){color:var(--tx)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--acl);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#c8d4ff;letter-spacing:0.5px}
+
+/* PAGES */
+.pg{display:none;padding:24px;max-width:1000px;margin:0 auto}
+.pg.on{display:block}
+
+.ph{font-family:var(--font-head);font-size:22px;font-weight:700;letter-spacing:0.3px;margin-bottom:4px}
+.ps{font-size:13px;color:var(--muted);margin-bottom:20px}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.chip{padding:5px 14px;border-radius:20px;border:0.5px solid var(--bd2);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:hover:not(.on){color:var(--tx);border-color:var(--bd2)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+
+/* GAME CARD */
+.card{background:var(--s1);border:0.5px solid var(--bd);border-radius:var(--r);padding:16px;cursor:pointer;transition:border-color 0.15s,transform 0.15s}
+.card:hover{border-color:var(--bd2);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.badge{font-size:11px;padding:3px 9px;border-radius:4px;font-weight:600;font-family:var(--font-head);letter-spacing:0.5px}
+.b-5{background:rgba(79,110,247,0.15);color:#7f9bfb}
+.b-7{background:rgba(34,197,94,0.15);color:#4ade80}
+.b-11{background:rgba(245,158,11,0.15);color:#fbbf24}
+.slots-left{font-size:11px;color:var(--muted)}
+.slots-left b{color:var(--green)}
+.slots-left.few b{color:var(--amber)}
+.slots-left.full b{color:var(--red)}
+.ctitle{font-size:15px;font-weight:600;margin-bottom:4px}
+.cvenue{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.cmeta{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cmi{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.bar-wrap{margin-bottom:14px}
+.bar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.track{height:3px;background:var(--s3);border-radius:2px;overflow:hidden}
+.fill{height:100%;border-radius:2px;background:var(--green);transition:width 0.4s}
+.fill.warn{background:var(--amber)}
+.fill.crit{background:var(--red)}
+
+/* BUTTONS */
+.btn{padding:10px 16px;border-radius:var(--rsm);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all 0.15s;width:100%;font-family:var(--font);letter-spacing:0.2px}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--acl)}
+.btn-p:disabled{opacity:0.4;cursor:not-allowed}
+.btn-o{background:transparent;border:0.5px solid var(--bd2);color:var(--tx)}
+.btn-o:hover{background:var(--s2)}
+
+/* STEP BAR */
+.step-bar{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.step{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.step.done .snum{background:var(--green);border-color:var(--green);color:#fff}
+.step.active .snum{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.active{color:var(--tx);font-weight:500}
+.snum{width:22px;height:22px;border-radius:50%;border:0.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.step-line{flex:1;height:0.5px;background:var(--bd2)}
+
+/* DETAIL */
+.detail{background:var(--s1);border:0.5px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.detail-hero{background:var(--s2);padding:20px;border-bottom:0.5px solid var(--bd)}
+.detail-body{padding:18px}
+
+/* TEAMS */
+.teams-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tcard{background:var(--s1);border:0.5px solid var(--bd);border-radius:var(--rsm);padding:13px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:10px}
+.tcard:hover{border-color:var(--bd2)}
+.tcard.picked{border-color:var(--accent);background:rgba(79,110,247,0.07)}
+.tcrest{width:40px;height:40px;border-radius:9px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tname{font-size:13px;font-weight:600}
+.tslots{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* SLOT PICKER */
+.slot-box{background:var(--s1);border:0.5px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:20px}
+.slot-title{font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:500}
+.slot-nums{display:flex;gap:8px;flex-wrap:wrap}
+.snum-btn{width:40px;height:40px;border-radius:var(--rsm);border:0.5px solid var(--bd2);background:transparent;color:var(--tx);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:500;transition:all 0.15s}
+.snum-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.snum-btn.picked{background:var(--accent);border-color:var(--accent);color:#fff}
+.snum-btn:disabled{opacity:0.3;cursor:not-allowed;background:var(--s2)}
+
+/* SUMMARY */
+.summary{background:var(--s2);border-radius:var(--r);padding:16px;margin-bottom:20px}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0}
+.sum-row.total{font-weight:600;font-size:15px;border-top:0.5px solid var(--bd);margin-top:6px;padding-top:12px}
+
+/* PAY METHODS */
+.pay-methods{display:flex;gap:8px;margin-bottom:20px}
+.pm{flex:1;background:var(--s1);border:0.5px solid var(--bd);border-radius:var(--rsm);padding:14px 12px;cursor:pointer;text-align:center;font-size:12px;color:var(--muted);transition:all 0.15s;font-family:var(--font)}
+.pm:hover{border-color:var(--bd2);color:var(--tx)}
+.pm.picked{border-color:var(--accent);color:var(--tx);background:rgba(79,110,247,0.05)}
+.pm i{display:block;font-size:22px;margin-bottom:6px}
+
+/* SUCCESS */
+.success-box{text-align:center;padding:48px 24px}
+.success-icon{width:64px;height:64px;background:rgba(34,197,94,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;color:var(--green)}
+
+/* BACK ROW */
+.back-row{display:flex;align-items:center;gap:8px;margin-bottom:24px;cursor:pointer;color:var(--muted);font-size:13px;width:fit-content}
+.back-row:hover{color:var(--tx)}
+
+/* BOOKING BADGE */
+.confirmed-badge{font-size:11px;background:rgba(34,197,94,0.12);color:#4ade80;padding:3px 9px;border-radius:4px;font-weight:600}
+
+/* EMPTY */
+.empty{color:var(--muted);font-size:13px;padding:32px 0}
+.empty a{color:var(--accent);cursor:pointer;text-decoration:none}
+.empty a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><i class="ti ti-ball-football"></i></div>
+    <div class="brand-name">OFFSIDE <span>SOCIETY</span></div>
+  </div>
+  <div class="nav">
+    <button class="ntab on" onclick="showPage('games')">Games</button>
+    <button class="ntab" onclick="showPage('mygames')">My Bookings</button>
+  </div>
+  <div class="avatar">AK</div>
+</div>
+
+<!-- PAGE: GAMES -->
+<div class="pg on" id="pg-games">
+  <p class="ph">Games in Vadodara</p>
+  <p class="ps">Pick a game, choose your team and book your slot</p>
+  <div class="chips">
+    <button class="chip on" onclick="filterGames(this,'all')">All</button>
+    <button class="chip" onclick="filterGames(this,'5v5')">5v5</button>
+    <button class="chip" onclick="filterGames(this,'7v7')">7v7</button>
+    <button class="chip" onclick="filterGames(this,'11v11')">11v11</button>
+  </div>
+  <div class="grid" id="games-grid"></div>
+</div>
+
+<!-- PAGE: BOOK -->
+<div class="pg" id="pg-book">
+  <div class="back-row" onclick="showPage('games')"><i class="ti ti-arrow-left" style="font-size:16px"></i> Back to games</div>
+  <div class="step-bar">
+    <div class="step done" id="st1"><div class="snum"><i class="ti ti-check" style="font-size:10px"></i></div> Game</div>
+    <div class="step-line"></div>
+    <div class="step active" id="st2"><div class="snum">2</div> Team &amp; Slot</div>
+    <div class="step-line"></div>
+    <div class="step" id="st3"><div class="snum">3</div> Payment</div>
+  </div>
+  <div id="book-step2"></div>
+</div>
+
+<!-- PAGE: PAY -->
+<div class="pg" id="pg-pay">
+  <div class="back-row" onclick="showPage('book')"><i class="ti ti-arrow-left" style="font-size:16px"></i> Back</div>
+  <div class="step-bar">
+    <div class="step done"><div class="snum"><i class="ti ti-check" style="font-size:10px"></i></div> Game</div>
+    <div class="step-line"></div>
+    <div class="step done"><div class="snum"><i class="ti ti-check" style="font-size:10px"></i></div> Team &amp; Slot</div>
+    <div class="step-line"></div>
+    <div class="step active"><div class="snum">3</div> Payment</div>
+  </div>
+  <div id="pay-content"></div>
+</div>
+
+<!-- PAGE: SUCCESS -->
+<div class="pg" id="pg-success">
+  <div class="success-box">
+    <div class="success-icon"><i class="ti ti-check"></i></div>
+    <p style="font-family:var(--font-head);font-size:22px;font-weight:700;margin-bottom:8px">Booking Confirmed!</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:24px" id="success-msg"></p>
+    <button class="btn btn-p" style="max-width:220px;margin:0 auto" onclick="showPage('mygames')">View My Bookings</button>
+  </div>
+</div>
+
+<!-- PAGE: MY BOOKINGS -->
+<div class="pg" id="pg-mygames">
+  <p class="ph">My Bookings</p>
+  <p class="ps">Games you've reserved</p>
+  <div id="my-list"></div>
+</div>
+
+<script>
+const GAMES=[
+  {id:1,title:"Quick Game — Alkapuri",venue:"Alkapuri Sports Ground",format:"5v5",date:"Sat, 10 May",time:"6:00 PM",price:150,total:10,booked:7,teams:[{name:"Falcons",emoji:"🦅",slots:5},{name:"Wolves",emoji:"🐺",slots:5}]},
+  {id:2,title:"Weekly League — Gotri",venue:"Gotri Football Arena",format:"7v7",date:"Sun, 11 May",time:"7:00 AM",price:200,total:14,booked:4,teams:[{name:"Lightnings",emoji:"⚡",slots:7},{name:"Tigers",emoji:"🐯",slots:7}]},
+  {id:3,title:"Sunday Tournament — Manjalpur",venue:"Manjalpur Ground",format:"11v11",date:"Sun, 11 May",time:"4:00 PM",price:120,total:22,booked:20,teams:[{name:"Cobra FC",emoji:"🐍",slots:11},{name:"Eagles",emoji:"🦅",slots:11}]},
+  {id:4,title:"Night Game — Vasna",venue:"Vasna Indoor Arena",format:"5v5",date:"Fri, 9 May",time:"8:00 PM",price:180,total:10,booked:2,teams:[{name:"Phantoms",emoji:"👻",slots:5},{name:"Dragons",emoji:"🐉",slots:5}]},
+];
+
+let myBookings=[];
+let sel={game:null,team:null,slot:null,pay:null};
+
+function slotsLeft(g){return g.total-g.booked}
+function fillPct(g){return Math.round((g.booked/g.total)*100)}
+
+function renderGames(filter){
+  const grid=document.getElementById('games-grid');
+  const list=filter==='all'?GAMES:GAMES.filter(g=>g.format===filter);
+  grid.innerHTML=list.map(g=>{
+    const left=slotsLeft(g);
+    const pct=fillPct(g);
+    const fillCls=pct>=90?'crit':pct>=60?'warn':'';
+    const slotCls=left<=2?'full':left<=5?'few':'';
+    const bCls=g.format==='5v5'?'b-5':g.format==='7v7'?'b-7':'b-11';
+    return `<div class="card" onclick="selectGame(${g.id})">
+      <div class="card-top">
+        <span class="badge ${bCls}">${g.format}</span>
+        <span class="slots-left ${slotCls}"><b>${left}</b> slots left</span>
+      </div>
+      <p class="ctitle">${g.title}</p>
+      <p class="cvenue"><i class="ti ti-map-pin" style="font-size:13px"></i>${g.venue}</p>
+      <div class="cmeta">
+        <span class="cmi"><i class="ti ti-calendar"></i>${g.date}</span>
+        <span class="cmi"><i class="ti ti-clock"></i>${g.time}</span>
+        <span class="cmi"><i class="ti ti-currency-rupee"></i>₹${g.price}/person</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-labels"><span>Slots filled</span><span>${g.booked}/${g.total}</span></div>
+        <div class="track"><div class="fill ${fillCls}" style="width:${pct}%"></div></div>
+      </div>
+      <button class="btn btn-p" onclick="event.stopPropagation();selectGame(${g.id})">${left===0?'Join Waitlist':'Book Slot'}</button>
+    </div>`;
+  }).join('');
+}
+
+function filterGames(el,f){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderGames(f);
+}
+
+function selectGame(id){
+  sel.game=GAMES.find(g=>g.id===id);
+  sel.team=null;sel.slot=null;
+  renderBookStep2();
+  showPage('book');
+}
+
+function renderBookStep2(){
+  const g=sel.game;
+  const takenSlots=[1,3];
+  const totalSlots=g.format==='5v5'?5:g.format==='7v7'?7:11;
+  document.getElementById('book-step2').innerHTML=`
+    <div class="detail">
+      <div class="detail-hero">
+        <p style="font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:8px">${g.title}</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <span class="cmi" style="font-size:13px"><i class="ti ti-map-pin" style="font-size:14px"></i>${g.venue}</span>
+          <span class="cmi" style="font-size:13px"><i class="ti ti-calendar" style="font-size:14px"></i>${g.date} · ${g.time}</span>
+          <span class="cmi" style="font-size:13px"><i class="ti ti-users" style="font-size:14px"></i>${g.format} · ${slotsLeft(g)} slots available</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Choose your team</p>
+        <div class="teams-grid">
+          ${g.teams.map((t,i)=>`
+          <div class="tcard" id="tcard-${i}" onclick="selectTeam(${i})">
+            <div class="tcrest">${t.emoji}</div>
+            <div>
+              <p class="tname">${t.name}</p>
+              <p class="tslots">${t.slots} slots available</p>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div class="slot-box">
+          <p class="slot-title" style="text-transform:uppercase;letter-spacing:0.5px;font-size:12px;font-weight:600">Choose your slot number <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(grey = taken)</span></p>
+          <div class="slot-nums">
+            ${Array.from({length:totalSlots},(_,i)=>{
+              const n=i+1;
+              const taken=takenSlots.includes(n);
+              return `<button class="snum-btn${taken?' taken':''}" id="slot-${n}" ${taken?'disabled':''} onclick="selectSlot(${n})">${n}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        <button class="btn btn-p" id="btn-continue" disabled onclick="goToPay()">Continue to Payment</button>
+      </div>
+    </div>`;
+}
+
+function selectTeam(i){
+  sel.team=i;
+  document.querySelectorAll('.tcard').forEach((c,j)=>c.classList.toggle('picked',j===i));
+  checkContinue();
+}
+
+function selectSlot(n){
+  sel.slot=n;
+  document.querySelectorAll('.snum-btn:not(:disabled)').forEach(b=>b.classList.remove('picked'));
+  document.getElementById('slot-'+n).classList.add('picked');
+  checkContinue();
+}
+
+function checkContinue(){
+  const btn=document.getElementById('btn-continue');
+  if(btn&&sel.team!==null&&sel.slot!==null) btn.disabled=false;
+}
+
+function goToPay(){
+  const g=sel.game;
+  const t=g.teams[sel.team];
+  const fee=Math.round(g.price*0.05);
+  document.getElementById('pay-content').innerHTML=`
+    <p class="ph">Confirm Booking</p>
+    <p class="ps">Review your details before paying</p>
+    <div class="summary">
+      <div class="sum-row"><span style="color:var(--muted)">Game</span><span>${g.title}</span></div>
+      <div class="sum-row"><span style="color:var(--muted)">Team</span><span>${t.emoji} ${t.name}</span></div>
+      <div class="sum-row"><span style="color:var(--muted)">Slot</span><span>#${sel.slot}</span></div>
+      <div class="sum-row"><span style="color:var(--muted)">Date &amp; Time</span><span>${g.date} · ${g.time}</span></div>
+      <div class="sum-row"><span style="color:var(--muted)">Entry fee</span><span>₹${g.price}</span></div>
+      <div class="sum-row"><span style="color:var(--muted)">Service fee</span><span>₹${fee}</span></div>
+      <div class="sum-row total"><span>Total</span><span>₹${g.price+fee}</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Payment method</p>
+    <div class="pay-methods">
+      <div class="pm" id="pm-upi" onclick="selectPay('upi')"><i class="ti ti-qrcode"></i>UPI</div>
+      <div class="pm" id="pm-card" onclick="selectPay('card')"><i class="ti ti-credit-card"></i>Card</div>
+      <div class="pm" id="pm-wallet" onclick="selectPay('wallet')"><i class="ti ti-wallet"></i>Wallet</div>
+    </div>
+    <button class="btn btn-p" id="btn-pay" disabled onclick="confirmPay()">Pay ₹${g.price+fee}</button>`;
+  showPage('pay');
+}
+
+function selectPay(m){
+  sel.pay=m;
+  document.querySelectorAll('.pm').forEach(p=>p.classList.remove('picked'));
+  document.getElementById('pm-'+m).classList.add('picked');
+  document.getElementById('btn-pay').disabled=false;
+}
+
+function confirmPay(){
+  const g=sel.game;
+  const t=g.teams[sel.team];
+  myBookings.push({game:g,team:t,slot:sel.slot});
+  document.getElementById('success-msg').textContent=`${t.emoji} ${t.name} · Slot #${sel.slot} · ${g.date} at ${g.time}`;
+  showPage('success');
+}
+
+function showPage(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  window.scrollTo(0,0);
+  if(id==='mygames') renderMyGames();
+}
+
+function renderMyGames(){
+  const el=document.getElementById('my-list');
+  if(myBookings.length===0){
+    el.innerHTML=`<p class="empty">No bookings yet. <a onclick="showPage('games')">Browse available games.</a></p>`;
+    return;
+  }
+  el.innerHTML=myBookings.map(b=>`
+    <div class="card" style="margin-bottom:12px;cursor:default">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <p class="ctitle">${b.game.title}</p>
+        <span class="confirmed-badge">Confirmed</span>
+      </div>
+      <p class="cvenue"><i class="ti ti-map-pin" style="font-size:13px"></i>${b.game.venue}</p>
+      <div class="cmeta">
+        <span class="cmi"><i class="ti ti-calendar"></i>${b.game.date} · ${b.game.time}</span>
+        <span class="cmi">${b.team.emoji} ${b.team.name} · Slot #${b.slot}</span>
+      </div>
+    </div>`).join('');
+}
+
+renderGames('all');
+</script>
+</body>
+</html>
